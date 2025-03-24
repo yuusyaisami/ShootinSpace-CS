@@ -20,21 +20,25 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Enemies
         private SpriteAnimation _animation;
         private CoroutineManager _cm;
         private TargetShoot _shoot;
-        private SpiralShoot _spiralShoot;
+        private CircleShoot _circleShoot;
 
         public override void Load()
         {
             base.Load();
             _cm = GetCoroutineManager();
             _shoot = AddShoot<TargetShoot>();
-            _spiralShoot = AddShoot<SpiralShoot>();
+            _circleShoot = AddShoot<CircleShoot>();
             _shoot.SetBullet<Normal1Bullet>();
-            _shoot.SetBulletSize(40f);
-            _spiralShoot.SetBullet<Meteoroid1Bullet>();
-            _spiralShoot.SetBulletSize(30f);
-            _spiralShoot.SetColor(new Color4(1f, 2f, 1.5f, 1f));
+            _shoot.SetBulletSize(10f);
+
+
+            _circleShoot.SetFireDelay(0.05f);
+            _circleShoot.SetBullet<Energy1Bullet>();
+            _circleShoot.SetBulletCount(5);
+            _circleShoot.SetCreateField(new Vector2(200, 200));
+            _circleShoot.SetColor(Color4.AliceBlue);
             _shoot.SetTarget(GetScene().GetGameObjectDeep("player"));
-            GetComponent<Health>().HP = 30f;
+            GetComponent<Health>().HP = 120f;
             GetComponent<Sprite>().SetSize(new Vector2(70f, 50f));
             GetComponent<Sprite>().SetTexture("images/EnemySeet.png");
             GetComponent<Sprite>().SetColor(new Color4(2f, 2f, 1f, 1f));

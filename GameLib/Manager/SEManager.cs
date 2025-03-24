@@ -35,6 +35,7 @@ namespace GameLib_CS.GameLib.Manager
                 else
                 {
                     _initialized = true;
+                    
                 }
             }
         }

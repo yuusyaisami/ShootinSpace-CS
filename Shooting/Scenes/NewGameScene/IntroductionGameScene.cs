@@ -1,3 +1,4 @@
+using GameLib_CS.GameLib.Manager;
 using GameLib_CS.GameLib.Scenes;
 using GameLib_CS.GameLib.Scenes.GameObjects;
 using GameLib_CS.Shooting.Scenes.CommonObjects;
@@ -13,6 +14,17 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene
         public override void Load()
         {
             base.Load();
+            SEManager.Instance.LoadSE("enemyShoot", "Sounds/EnemyShoot.wav");
+            SEManager.Instance.LoadSE("Dead", "sounds/Dead.wav");
+            SEManager.Instance.SetVolume("Dead", 25);
+            SEManager.Instance.LoadSE("powerUP", "Sounds/PowerUP.wav");
+            SEManager.Instance.LoadSE("hitDamage", "Sounds/HitDamage.wav");
+            SEManager.Instance.SetVolume("hitDamage", 50);
+            SEManager.Instance.SetVolume("powerUP", 50);
+            SEManager.Instance.LoadSE("Shoot", "sounds/Shoot2.wav");
+            SEManager.Instance.SetVolume("Shoot", 25);
+            SEManager.Instance.LoadSE("Boss1", "Sounds/Kuso.wav");
+            SEManager.Instance.SetVolume("Boss1", 30);
             InitFactory();
             _mainCamera = AddGameObject<Camera>("mainCamera");
             AddGameObject<IntroductionGameSceneFlow>("flow");

@@ -24,7 +24,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
         private float _acceleration;
         private float _maxSpeed = 200;
         private float _applyValue = 10f;
-        private float _score = 100f;
+        private float _score = 1000f;
         private float _magnetism = 100f;
         private bool _isAttracted = false; // **すでに磁力で引かれているかを判定**
 
@@ -49,7 +49,8 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
 
             _animation = AddComponent<SpriteAnimation>();
             _animation.SetMatrix(1, 7);
-            
+
+            SEManager.Instance.LoadSE("item", "Sounds/GetItem.wav");
         }
         public void InitItem(DropItemData data)
         {
@@ -140,6 +141,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
             {
                 _player = player;
                 ApplyItem();
+                SEManager.Instance.PlaySE("item");
             }
         }
 

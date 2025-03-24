@@ -48,9 +48,11 @@ namespace GameLib_CS.Shooting.Scenes.CommonObjects
         public void InitIntro3()
         {
             messages.Clear();
-            messages.Add(("やけにメトロイドが多いわね…。嫌な予感がする。", 1, 2));
-            messages.Add(("触れれば即座に機体が溶解するわよ。慎重に進みましょう。", 1, 1));
-            messages.Add(("低速推進モード(Shiftキー)で細心の注意を払って進むのよ。", 1, 1));
+            messages.Add(("移動はWASDです。射撃はClick", 1, 2));
+            messages.Add(("触れれば即座に機体が溶解します。慎重に進みましょう。", 1, 1));
+            messages.Add(("低速推進モード(Shiftキー)で機体の移動速度を低下させれます。", 1, 1));
+            messages.Add(("3回攻撃を耐えられます。4回目でゲームオーバーです。", 1, 1));
+            messages.Add(("またDirectInputの入力を受け付けます。PSやSwitchでのコントローラーでプレイ可能です(XInputにもおそらく対応)", 1, 2));
         }
 
         public void InitIntro4()

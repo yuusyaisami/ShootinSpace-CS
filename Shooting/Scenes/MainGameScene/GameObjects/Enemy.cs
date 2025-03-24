@@ -248,7 +248,8 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
         public override void OnDead()
         {
             base.OnDead();
-
+            SEManager.Instance.LoadSE("ed","Sounds/EnemyDead.mp3");
+            SEManager.Instance.PlaySE("ed");
             CreateItems();
 
             CreateAutoItems(_dropNumAutoItem);

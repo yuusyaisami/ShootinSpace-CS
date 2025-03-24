@@ -17,7 +17,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Base
     internal class AutoCollectItem : GameObject
     {
         private ItemType _itemType;
-        private float _applyValue = 10f;
+        private float _applyValue = 0.5f;
         private float _score = 100f;
 
         // 初速設定

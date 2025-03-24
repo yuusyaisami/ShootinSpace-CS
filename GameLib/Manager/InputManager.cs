@@ -22,7 +22,11 @@ namespace GameLib_CS.GameLib.Manager
         private Dictionary<string, InputAction> _actions = new();
         private DirectInput _directInput;
         private Joystick? _joystick;
+        private bool _isFirst = true;
         private readonly string _configPath = "Config/InputBindingConfig.json";
+
+        int threshold = 32500; // デバイスに合わせた適切な閾値に調整
+        int deadLine = 1000;
 
         private InputManager()
         {
@@ -113,6 +117,99 @@ namespace GameLib_CS.GameLib.Manager
             catch (Exception ex)
             {
                 Console.WriteLine($"キー設定の読み込みエラー: {ex.Message}");
+            }
+        }
+        public void UpdateDirectInput()
+        {
+            if (_joystick == null)
+                return;
+
+            try
+            {
+                _joystick.Poll();
+                var state = _joystick.GetCurrentState();
+                if (state == null)
+                    return;
+
+                // ボタンの処理（既存のコード）
+                var buttons = state.Buttons;
+                for (int i = 0; i < buttons.Length; i++)
+                {
+                    bool isPressed = buttons[i];
+                    SDL.SDL_GameControllerButton mappedButton = MapDirectInputButtonToSDL(i);
+                    foreach (var action in _actions.Values)
+                    {
+                        if (action.MatchesGamepad(mappedButton))
+                        {
+                            if(action.GetPrevious() != isPressed)
+                            action.ControllerState(isPressed);
+                        }
+                    }
+                }
+
+                // POVハット（十字キー）の処理
+                if (state.PointOfViewControllers.Length > 0)
+                {
+                    int pov = state.PointOfViewControllers[0];
+                    // POVが-1の場合は入力なしを意味します
+                    if (pov != -1)
+                    {
+                        // 角度は単位1/100度: 0=上, 9000=右, 18000=下, 27000=左
+                        UpdateControlAction("MoveUp", pov == 0);
+                        UpdateControlAction("MoveRight", pov == 9000);
+                        UpdateControlAction("MoveDown", pov == 18000);
+                        UpdateControlAction("MoveLeft", pov == 27000);
+                    }
+                    else
+                    {
+                        // POV入力がなければ、各方向のアクションのリセット処理などを検討
+                    }
+                }
+
+                // ジョイスティックのアナログ軸処理の例
+                int x = state.X;
+                int y = state.Y;
+                
+
+                if (_isFirst)
+                {
+                    _isFirst = false;
+                    threshold = x;
+                    deadLine = threshold / 2;
+                }
+                // X軸（左右）
+
+                UpdateControlAction("MoveLeft", x < threshold - deadLine);
+
+
+                UpdateControlAction("MoveRight", x > threshold + deadLine);
+
+                // Y軸（上下） 
+                UpdateControlAction("MoveUp", y < threshold - deadLine);
+                UpdateControlAction("MoveDown", y > threshold + deadLine);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"DirectInputポーリングエラー: {ex.Message}");
+            }
+        }
+        private void UpdateControlAction(string name, bool state)
+        {
+            if(Instance.GetAction(name)?.GetPrevious() != state)
+            {
+                Instance.GetAction(name)?.ControllerState(state);
+            }
+        }
+        private SDL.SDL_GameControllerButton MapDirectInputButtonToSDL(int directButtonIndex)
+        {
+            switch (directButtonIndex)
+            {
+                case 2: return SDL.SDL_GameControllerButton.SDL_CONTROLLER_BUTTON_A;
+                case 1: return SDL.SDL_GameControllerButton.SDL_CONTROLLER_BUTTON_B;
+                case 0: return SDL.SDL_GameControllerButton.SDL_CONTROLLER_BUTTON_X;
+                case 3: return SDL.SDL_GameControllerButton.SDL_CONTROLLER_BUTTON_Y;
+                default:
+                    return SDL.SDL_GameControllerButton.SDL_CONTROLLER_BUTTON_A;
             }
         }
 
@@ -271,6 +368,7 @@ namespace GameLib_CS.GameLib.Manager
         public bool IsPressed { get; private set; }
         public bool IsHeld { get; private set; }
         public bool IsReleased { get; private set; }
+        private bool _previous;
 
         public InputAction(string name)
         {
@@ -292,9 +390,22 @@ namespace GameLib_CS.GameLib.Manager
         {
             _mouseBindings.Add(button);
         }
+        public void ControllerState(bool state)
+        {
+            if(state == _previous)
+            {
+                
+            }
+            else
+            {
+                _previous = state;
+                UpdateState(state);
 
+            }
+        }
         public void UpdateState(bool pressed)
         {
+            
             if (pressed)
             {
                 IsReleased = false;
@@ -328,7 +439,7 @@ namespace GameLib_CS.GameLib.Manager
             IsPressed = false;
             IsReleased = false;
         }
-
+        public bool GetPrevious() => _previous;
         public bool MatchesKey(SDL.SDL_Keycode key) => _keyBindings.Contains(key);
         public bool MatchesGamepad(SDL.SDL_GameControllerButton button) => _gamepadBindings.Contains(button);
         public bool MatchesMouse(int button) => _mouseBindings.Contains(button);

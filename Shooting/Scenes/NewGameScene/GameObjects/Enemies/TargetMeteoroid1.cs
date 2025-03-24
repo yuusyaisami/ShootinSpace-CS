@@ -26,14 +26,14 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             base.Load();
             _shoot = AddShoot<TargetShoot>();
             _threePointBurstShoot = AddShoot<ThreePointBurstShoot>();
-            _threePointBurstShoot.SetColor(Color4.AntiqueWhite);
+            _threePointBurstShoot.SetColor(Color4.Bisque);
             _threePointBurstShoot.SetNumBullet(8);
             _threePointBurstShoot.SetBulletSpeed(200);
             _threePointBurstShoot.SetRangeDirection(150f, 210f);
             _shoot.SetBullet<Energy1Bullet>();
             _threePointBurstShoot.SetBullet<Meteoroid1Bullet>();
             _shoot.SetTarget(GetScene().GetGameObjectDeep("player"));
-            GetComponent<Health>().HP = 1500f;
+            GetComponent<Health>().HP = 2500f;
             GetComponent<Sprite>().SetSize(new Vector2(300f, 300f));
             GetComponent<Sprite>().SetTexture("images/Meteoroid.png");
             GetComponent<Sprite>().SetColor(Color4.Red);

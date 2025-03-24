@@ -10,6 +10,7 @@ namespace GameLib_CS.GameLib
 
     public class Game
     {
+        private bool IsSteam = true;
         public Game()
         {
 
@@ -23,11 +24,7 @@ namespace GameLib_CS.GameLib
                 Console.WriteLine($"SDL_Init Error: {SDL.SDL_GetError()}");
                 return -1;
             }
-            if (SteamManager.Init() < 0)
-            {
-                Console.WriteLine("SteamWorksの初期化に失敗しました(Steamは起動していますか？)"); 
-                return -1;
-            }
+            
             if (WindowManager.Init() < 0)
             {
                 Console.WriteLine("windowの初期化に失敗");
@@ -35,17 +32,24 @@ namespace GameLib_CS.GameLib
             }
             SDLTimer.Init();
             PostProcessRenderer.Instance.Initialize(1920, 1080);
-
+            if (SteamManager.Init() < 0)
+            {
+                IsSteam = false;
+                Console.WriteLine("SteamWorksの初期化に失敗しました(Steamは起動していますか？)");
+                return -1;
+            }
             return 0;
 
         }
         
         public void Update()
         {
+            if (IsSteam)
             SteamAPI.RunCallbacks();
             SDLTimer.Update();
             SceneManager.Instance.Update();
             InputManager.Instance.ResetFrame();
+            InputManager.Instance.UpdateDirectInput();
             PostProcessRenderer.Instance.Update();
             
         }
@@ -53,6 +57,7 @@ namespace GameLib_CS.GameLib
         {
             WindowManager.HandleEvent(e);
             InputManager.Instance.HandleEvent(e);
+            InputManager.Instance.UpdateDirectInput();
             SceneManager.Instance.HandleEvent(e);
 
         }

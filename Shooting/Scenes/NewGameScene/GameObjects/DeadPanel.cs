@@ -39,7 +39,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
         }
         public void SetTitleScene()
         {
-            StartCoroutine(OnEffect("titleScene"));
+            //StartCoroutine(OnEffect("titleScene"));
         }
         public override void SetActive(bool enable)
         {
@@ -77,8 +77,8 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
                 yield return null;
             }
             PostProcessRenderer.Instance.SetEnabled(false);
-            PostProcessRenderer.Instance.SetEffect(PostProcessRenderer.EffectType.Fade, 0f);
-            PostProcessRenderer.Instance.SetFade(PostProcessRenderer.FadeType.CircularFade, 0f);
+            PostProcessRenderer.Instance.SetEffect(PostProcessRenderer.EffectType.None, 0f);
+            PostProcessRenderer.Instance.SetFade(PostProcessRenderer.FadeType.None, 0f);
             SceneManager.Instance.SetActiveScene(sceneName);
         }
 

@@ -86,7 +86,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components.Shoots
             Vector3 center = GetOwner().GetTransform().GlobalPosition;
 
             float currentAngle = baseAngleOffset;
-            float currentRadius = 0f;
+            float currentRadius = 50f;
             float decay = 1f;
 
             for (int i = 0; i < _bulletCount; i++)

@@ -24,6 +24,7 @@ namespace GameLib_CS.Shooting.Scenes.CommonObjects
             EnemyFactory.Instance.Register<TargetMeteoroid1>("TargetMeteoroid1");
             EnemyFactory.Instance.Register<Boss1>("Boss1");
             EnemyFactory.Instance.Register<Targeter>("Targeter");
+            EnemyFactory.Instance.Register<BezierEnemy>("BezierEnemy");
 
             BulletFactory.Instance.Register<Normal1Bullet>("Normal1");
             BulletFactory.Instance.Register<Energy1Bullet>("Energy1");

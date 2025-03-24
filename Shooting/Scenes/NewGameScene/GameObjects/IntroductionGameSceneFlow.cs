@@ -18,6 +18,7 @@ using GameLib_CS.Shooting.Scenes.TitleScene.GameObjects;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects;
 using GameLib_CS.GameLib.Scenes.GameObjects.Components;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Enemies;
+using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.PanelObjects;
 
 namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
 {
@@ -54,6 +55,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
             StartCoroutine(FadeInEffect(0f, 1f, 2f));
             StartCoroutine(Flow());
             //StartCoroutine(DebugBoss());
+            //StartCoroutine(DebugFourthRound());
         }
         public IEnumerator Flow()
         {
@@ -66,13 +68,15 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
             _dialog.SetActive(false);
 
             StartCoroutine(FirstRound(20f, 0.5f));
-            yield return new WaitForSeconds(20f);
+            yield return new WaitForSeconds(14f);
             StartCoroutine(SecondRound(10f, 2f));
-            yield return new WaitForSeconds(30f);
+            yield return new WaitForSeconds(25f);
             StartCoroutine(ThirdRound(20f, 0.5f));
             yield return new WaitForSeconds(37f);
             StartCoroutine(FourthRound());
-            yield return new WaitForSeconds(25f);
+            yield return new WaitForSeconds(21f);
+            _es.DeadAllBullets();
+            _es.DeadAllEnemies();
             _boss = (Boss1)_es.SpawnEnemy("Boss1", false, new Vector2(1200, 0));
             _boss.SetPhase(0);
 
@@ -82,6 +86,11 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
             StartCoroutine(BossRound());
             yield return null;
 
+        }
+        public IEnumerator DebugFourthRound()
+        {
+            StartCoroutine(FourthRound());
+            yield return new WaitForSeconds(38f);
         }
         public IEnumerator DebugBoss()
         {
@@ -114,7 +123,8 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
                 _es.SpawnEnemy("Meteoroid2", true, new Vector2(1200, _rm.GetRandomFloat(-600, 500)));
                 yield return new WaitForSeconds(interval);
             }
-            yield return new WaitForSeconds(7f);
+            StartCoroutine(FirstRound(3, 0.25f));
+            yield return new WaitForSeconds(3f);
             _es.DeadAllEnemies();
             _es.DeadAllBullets();
             for (int i = -2; i < 3; i++)
@@ -244,6 +254,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
             for(int i =0; i < 10; i++)
             {
                 Mobu1 mobu = (Mobu1)_es.SpawnEnemy("Mobu1", false, new Vector2(1200, 100));
+                
                 Vector2 center = new Vector2(600 + i * 10f, i * 20f -(i - 10)*20f);
 
                 float radius = 150f;
@@ -257,22 +268,26 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
                     float rad = MathHelper.DegreesToRadians(angleDeg);
                     starPoints[j] = center + new Vector2(MathF.Cos(rad), MathF.Sin(rad)) * radius;
                 }
-                for (int j = 0; j < starOrder.Length - 1; j++)
+                for(int c = 0; c < 1; c++)
                 {
-                    Vector2 from = starPoints[starOrder[j]];
-                    Vector2 to = starPoints[starOrder[j + 1]];
-                    Vector2 control = (from + to) / 2 + new Vector2(0, 30); // 軽く膨らませた制御点
+                    for (int j = 0; j < starOrder.Length - 1; j++)
+                    {
+                        Vector2 from = starPoints[starOrder[j]];
+                        Vector2 to = starPoints[starOrder[j + 1]];
+                        Vector2 control = (from + to) / 2 + new Vector2(0, 30); // 軽く膨らませた制御点
 
-                    mobu.EnqueueBezierMove(control, to, 1.5f, Easing.EaseOutQuad)
-                        .EnqueueShoot(0, 0.5f)
-                        .EnqueueShoot(1, 0f);
+                        mobu.EnqueueBezierMove(control, to, 1f, Easing.EaseOutQuad)
+                            .EnqueueShoot(0, 0.2f)
+                            .EnqueueShoot(1, 0f);
+                    }
                 }
+                
                 mobu.EnqueueMove(new Vector2(1200f, 100 * (i - 10)), 10f, Easing.EaseOutQuad);
                 yield return new WaitForSeconds(0.4f);
 
             }
-            yield return new WaitForSeconds(8f);
-            StartCoroutine(FirstRound(8f, 0.25f));
+            yield return new WaitForSeconds(5f);
+            StartCoroutine(FirstRound(5f, 0.25f));
 
         }
         public IEnumerator BossRound()
@@ -286,8 +301,17 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
                 }
                 yield return null;
             }
+            SEManager.Instance.FadeOutSE("Boss1", 2000);
+            SEManager.Instance.LoadSE("DeadBoss", "Sounds/DeadBoss.wav");
+            SEManager.Instance.PlaySE("DeadBoss");
+            
             _es.DeadAllEnemies();
             _es.DeadAllBullets();
+            SEManager.Instance.FadeOutSE("DeadBoss", 2000);
+            yield return new WaitForSeconds(2);
+            
+            GameStatePanel gameStatePanel = (GameStatePanel)GetScene().GetGameObjectDeep("gameStatePanel");
+            gameStatePanel.DeadBoss();
         }
 
 

@@ -26,10 +26,10 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Fields.Obstacles
         }
         public void SettingWall()
         {
-            _upWall.SetSize(new Vector2(1920f, 50f));
-            _downWall.SetSize(new Vector2(1920f, 50f)); 
-            _rightWall.SetSize(new Vector2(50f, 1080f));
-            _leftWall.SetSize(new Vector2(50f, 1080f));                                 
+            _upWall.SetSize(new Vector2(1920f,500f));
+            _downWall.SetSize(new Vector2(1920f, 500f)); 
+            _rightWall.SetSize(new Vector2(500f, 1080f));
+            _leftWall.SetSize(new Vector2(500f, 1080f));                                 
 
             _upWall.GetTransform().LocalPosition = new Vector3(0f, 1080f / 2f + _upWall.GetSize().Y / 2f, 0f);
             _downWall.GetTransform().LocalPosition = new Vector3(0f, -1080f / 2f - _downWall.GetSize().Y / 2f, 0f);

@@ -15,6 +15,7 @@ using GameLib_CS.GameLib.Utility;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components.Shoots;
 using GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.PanelObjects;
+using SharpDX.Multimedia;
 
 namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
 {
@@ -58,6 +59,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
 
         private AdvancedTargetShoot _targetShoot;
         private int _numPowerUp = 0;
+        private int _soundCount = 0;
 
         private InputAction changeTypeAction;
         public override void Load()
@@ -88,10 +90,10 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
             _particleEffect.SetCount(20);
             _animation.SetMatrix(1, 2);
             _animation.SetMatrixUV(0);
-            
-            
 
 
+          
+          
             _collider.SetRadius(18f);
             _health = GetComponent<Health>();
             _health.SetOnHitDamage(OnHitDamage);
@@ -105,7 +107,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
             _targetShoot.SetColor(new Color4(2, 2, 1, 0.8f));
             _targetShoot.SetBulletSpeed(_shootBulletSpeed);
             _targetShoot.SetDamage(2f);
-
+            
             downAction = InputManager.Instance.GetAction("MoveDown");
             upAction = InputManager.Instance.GetAction("MoveUp");
             leftAction = InputManager.Instance.GetAction("MoveLeft");
@@ -206,6 +208,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
         public void OnHitDamage(float damage)
         {
             StartCoroutine(_health.SetInvincible(3f));
+            SEManager.Instance.PlaySE("hitDamage");
             for (int i = 0; i < 5; i++)
             {
                 _waveEffect = AddChild<WaveEffect>($"waveEffect{i*SDLTimer.DeltaTime}");
@@ -228,16 +231,19 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
                 {
                     if (_health.Energy < _consumptionEnergy) return;
                     _health.Energy -= _consumptionEnergy;
-                    return; // energy切れ
                 }
                 
                 _shoot.Fire();
-
+                _soundCount++;
+                if(_soundCount % 2 == 0)
+                SEManager.Instance.PlaySE("Shoot");
                 if(_targetShoot.IsActive)
                 {
                     _targetShoot.AutoTargetSearch(1500f, 120f); // 射程800px・視野角90度
 
                     _targetShoot.Fire();
+                    
+                    
 
                 }
                 _shootElapsedTime = 0f;
@@ -255,6 +261,8 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
         {
             _shoot.SetDamage(_shoot.GetDamage() + 1f);
             _numPowerUp++;
+            
+            SEManager.Instance.PlaySE("powerUP");
             switch (_numPowerUp)
             {
                 case 1:
@@ -282,6 +290,8 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects
                 _waveEffect.SetRotationSpeed(30, 30, 180);
                 _waveEffect.PlayEffect();
                 
+                SEManager.Instance.PlaySE("Dead");
+                SEManager.Instance.FadeOutSE("Boss1", 1);
                 GameStatePanel intro = (GameStatePanel)GetScene().GetGameObjectDeep("gameStatePanel");
                 IntroductionField introductionField = (IntroductionField)GetScene().GetGameObjectDeep("introductionField");
                 intro.SetDeadPanel();

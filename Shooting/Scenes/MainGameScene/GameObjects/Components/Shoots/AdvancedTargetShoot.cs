@@ -115,7 +115,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components.Shoots
             Vector2 finalPos = targetPos;
 
             // 制御点（中間点）を少し上にずらす or ランダム化してもOK
-            Vector2 control = (shooterPos + finalPos) / 2 + new Vector2(0, 50);
+            Vector2 control = (shooterPos + finalPos) / 2 + new Vector2(0, 150);
 
             Bullet bullet = CreateBullet(dir);
             bullet.GetTransform().LocalPosition = new Vector3(shooterPos);

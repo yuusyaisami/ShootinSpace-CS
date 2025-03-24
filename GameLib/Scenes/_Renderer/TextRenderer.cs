@@ -129,7 +129,7 @@ namespace GameLib_CS.GameLib.Scenes._Renderer
                     size: ch.Size,
                     pixelSize: new Vector2(_pixelSize)
                 );
-                Console.WriteLine($"'{c}' => BearingX: {ch.Bearing.X}, BearingY: {ch.Bearing.Y}, Size.X: {ch.Size.X}, Size.Y: {ch.Size.Y}, Advance: {ch.Advance}");
+                
 
                 cursorX += ch.Advance + ch.Bearing.X / 2f;
 

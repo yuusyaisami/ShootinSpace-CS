@@ -290,6 +290,14 @@ namespace GameLib_CS.GameLib.Scenes.GameObjects
             float deg = MathHelper.RadiansToDegrees(rad);
             return deg < 0 ? deg + 360f : deg;
         }
+        public string GetFullPath()
+        {
+            if (_parent == null)
+                return Name;
+            else
+                return _parent.GetFullPath() + "/" + Name;
+        }
+
 
     }
 }

@@ -4,6 +4,7 @@ using GameLib_CS.GameLib.Scenes.GameObjects.Coroutines;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Base;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.DataBase;
 using GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Factories;
+using GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies;
 using OpenTK.Mathematics;
 using System;
 using System.Collections;
@@ -27,6 +28,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components
 
         private float _speed = 500f;
         private float _damage = 10f;
+        private int soundCount = 0;
         public float GetBulletSpeed() => _speed;
         public float GetDamage() => _damage;
         public void SetDamage(float damage)
@@ -38,6 +40,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components
         public override void Load()
         {
             base.Load();
+            SEManager.Instance.SetVolume("enemyShoot", 10);
         }
         public void SetBulletSpeed(float speed)
         {
@@ -93,7 +96,17 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components
             {
                 bullet.GetComponent<Sprite>().SetSize(_bulletSize);
                 bullet.GetComponent<Collider>().SetRadius(_bulletSize.Y / 2f);
+
             }
+            if(GetOwner() is not Player)
+            {
+                    soundCount++;
+                    if (soundCount % 3 == 0)
+                    {
+                        SEManager.Instance.PlaySE("enemyShoot");
+                    }
+            }
+            
             bullet.GetComponent<Sprite>().SetColor(_color);
             return bullet;
         }

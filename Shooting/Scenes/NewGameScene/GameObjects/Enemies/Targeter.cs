@@ -25,11 +25,11 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             _targetShoot = AddShoot<AdvancedTargetShoot>();
             _targetShoot.SetBullet<Normal1Bullet>();
             _targetShoot.SetBulletSpeed(300f);
-            _targetShoot.SetBulletSize(20f);
+            _targetShoot.SetBulletSize(60f);
 
             _burstShoot = AddShoot<BurstShoot>();
             _burstShoot.SetBullet<Energy1Bullet>();
-            _burstShoot.SetNumBullet(8);
+            _burstShoot.SetNumBullet(12);
             _burstShoot.SetBulletSpeed(200f);
             _burstShoot.SetRangeDirection(0, 360);
 

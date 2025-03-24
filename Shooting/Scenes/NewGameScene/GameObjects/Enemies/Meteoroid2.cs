@@ -31,6 +31,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             _shoot.SetNumBullet(10);
             _shoot.SetBulletSpeed(300);
             _shoot.SetBullet<Meteoroid1Bullet>();
+            _shoot.SetColor(new Color4(1.8f, 1.5f, 1.2f, 1f));
             GetComponent<Sprite>().SetTexture("images/Meteoroid.png");
             GetComponent<Sprite>().SetColor(Color4.IndianRed);
             _animation = AddComponent<SpriteAnimation>();

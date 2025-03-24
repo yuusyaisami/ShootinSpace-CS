@@ -28,6 +28,9 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
         private Vector2 _fixedPos = new Vector2(650f, 0f);
         private List<WaveEffect> _waveEffect = new List<WaveEffect>();
 
+        private CircleEffect _circleEffect;
+        
+
         private RandomShoot _randomShoot;
         private BurstShoot _burstShoot;
         private SpiralShoot _spiralShoot;
@@ -46,7 +49,6 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             _sprite = GetComponent<Sprite>();
             _health = GetComponent<Health>();
             
-
             _randomShoot = AddShoot<RandomShoot>();
             _burstShoot = AddShoot<BurstShoot>();
             _spiralShoot = AddShoot<SpiralShoot>();
@@ -78,9 +80,10 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             _circleShoot.SetBullet<Energy1Bullet>();
             _circleShoot.SetBulletCount(20);
 
-            _health.HP = 15000f;
-            _health.MaxHP = 15000f;
+            _health.HP = 17000f;
+            _health.MaxHP = 17000f;
             _sprite.SetTexture("images/Robot1.png");
+
             _sprite.SetSize(new Vector2(500f, 500f));
             GetComponent<Collider>().SetRadius(480f / 2f);
             _animation = AddComponent<SpriteAnimation>().SetMatrix(1, 6).SetMatrixUV(0);
@@ -146,22 +149,13 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
         }
         public IEnumerator Phase1()
         {
+            SEManager.Instance.PlaySE("Boss1", -1);
             _introductionField = GetScene().GetGameObjectDeep("introductionField") as IntroductionField;
-            _waveEffect.Add(AddChild<WaveEffect>("wave1"));
-            _waveEffect[0].SetScale(new Vector2(7f), new Vector2(6f));
-            _waveEffect[0].SetPingPong(true).SetLifetime(-1).
-                EnableFadeInOnce(true)
-                .SetColor(new Color4(65/255, 105/255, 225/255, 0.3f), new Color4(0, 191/255, 255/255, 0.5f));
-            _waveEffect[0].PlayEffect();
-
-            _waveEffect.Add(AddChild<WaveEffect>("wave2"));
-            _waveEffect[1].SetScale(new Vector2(6f), new Vector2(7f));
-            _waveEffect[1].SetPingPong(true).SetLifetime(-1)
-                .EnableFadeInOnce(true)
-                .SetColor(Color4.AliceBlue, Color4.Aquamarine)
-                .SetAlpha(0.5f, 0.3f);
-
-            _waveEffect[1].PlayEffect();
+            _circleEffect = AddChild<CircleEffect>("circle");
+            _circleEffect.SetColors(Color4.Purple, Color4.DarkBlue);
+            _circleEffect.SetScale(12, 15);
+            _circleEffect.SetActive(true);
+            _circleEffect.Play();
             _introductionField.SetSmoothBackColor(new Color4(0.1f, 0.1f, 0.2f, 0.8f), 3f);
             while (true)
             {
@@ -189,6 +183,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
         {
             _introductionField = GetScene().GetGameObjectDeep("introductionField") as IntroductionField;
             _introductionField.SetActiveRainManager(true);
+            _introductionField.GetRainManager().SetLifetime(10f);
             while (true)
             {
                 Vector2 _movePos = _rm.GeneratePointInCircle(_fixedPos.X, _fixedPos.Y, 100f, 0f);
@@ -216,6 +211,14 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             float spiralDelay = _spiralShoot.GetTotalShootDuration();
             _spiralShoot.SetColor(Color4.OrangeRed);
             _burstShoot.SetColor(Color4.Orchid);
+            _circleEffect.SetColors(Color4.Purple, Color4.DarkBlue);
+            _circleEffect.SetScale(15, 18);
+
+            CircleEffect c = AddChild<CircleEffect>("circleEffect2");
+            c.SetTexture("images/StarHadou.png");
+            c.SetScale(23, 27);
+            c.SetColors(Color4.Yellow, Color4.LightYellow);
+            c.Play();
             while (true)
             {
                 // 外周に移動 → 回転しながらスパイラル弾
@@ -245,13 +248,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
 
                 yield return new WaitForSeconds(4f);
 
-                // 条件達成で次のフェーズへ（例：残HP < 15%）
-                if (_health.HP / _health.MaxHP < 0.15f)
-                {
-                    SetInvincible(true);
-                    EnqueueMove(_fixedPos, 1.5f, Easing.EaseInOutCubic);
-                    break;
-                }
+
             }
 
             // 次フェーズへ

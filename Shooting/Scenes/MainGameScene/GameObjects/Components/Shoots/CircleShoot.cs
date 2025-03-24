@@ -21,6 +21,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components.Shoots
 
         private float _num = 1; // 螺旋の数
         private float _numInterval = 0.05f; // 螺旋の間隔
+        private Vector2 _createField = new Vector2(300, 300);
 
         private Player _player; // プレイヤーの情報を取得するため
 
@@ -32,6 +33,7 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components.Shoots
         public void SetFireDelay(float delay) => _fireDelay = delay;
         // 弾幕生成間隔を調整
         public void SetCreateDelay(float delay) => _createDelay = delay;
+        public void SetCreateField(Vector2 field) => _createField = field;
 
         // 発射開始
         public override void Fire()
@@ -54,12 +56,12 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Components.Shoots
         private IEnumerator FireCoroutine()
         {
             Vector3 center = GetOwner().GetTransform().GlobalPosition;
-            List<Vector2> points = _rm.GeneratePoints(200, 500, 30, _bulletCount);
-            for (int i = 0; i < _bulletCount; i++)
+            List<Vector2> points = _rm.GeneratePoints(_createField.X, _createField.Y, 30, _bulletCount);
+            for (int i = 0; i < _bulletCount && i < points.Count; i++)
             {
                 Vector3 pos = new Vector3(
-                    center.X + (points[i].X - 200/2),
-                    center.Y + points[i].Y - 500/2,
+                    center.X + (points[i].X - _createField.X/2),
+                    center.Y + points[i].Y - _createField.Y/2,
                     0f
                     );
 

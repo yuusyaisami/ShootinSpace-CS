@@ -53,9 +53,14 @@ namespace GameLib_CS.GameLib.Scenes.Canvases.UI.UIObjects
             _label.SetText(text);
             _label.GetRectTransform().LocalPosition = new Vector3((_backGround.GetSize().X / 2) + LabelOffset.X, (_backGround.GetSize().Y / 2) + LabelOffset.Y, 0f);
         }
+        public void SetLabelFontSize(int fontSize)
+        {
+            _label.SetFontSize(fontSize);
+        }
         public void SetOffSet(Vector3 offset)
         {
             LabelOffset = offset;
+            _label.GetRectTransform().LocalPosition = new Vector3((_backGround.GetSize().X / 2) + LabelOffset.X, (_backGround.GetSize().Y / 2) + LabelOffset.Y, 0f);
         }
         public void SetTexture(string path)
         {
