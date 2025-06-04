@@ -34,6 +34,12 @@ namespace GameLib_CS.Shooting.Scenes.MainGameScene.GameObjects.Base
             _sprite.SetColor(startColor);
             _endColor = endColor;
         }
+        public void SetAlpha(float alpha, float alpha2)
+        {
+            _startColor.A = alpha;
+            _endColor.A = alpha2;
+            _sprite.SetAlpha(alpha);
+        }
         public override void Load()
         {
             base.Load();

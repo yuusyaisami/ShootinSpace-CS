@@ -53,6 +53,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
             {
                 obj.SetActive(false);
             }
+            SEManager.Instance.FadeOutSE("Game1", 2000);
             PostProcessRenderer.Instance.SetEnabled(true);
             PostProcessRenderer.Instance.SmoothSetEffect(PostProcessRenderer.EffectType.NightVision, 0f, 0.5f, 1f, Easing.EaseInBack);
             PostProcessRenderer.Instance.SmoothSetTintColor(Color4.White, Color4.IndianRed, 1f, Easing.EaseInBack);
@@ -79,6 +80,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects
             PostProcessRenderer.Instance.SetEnabled(false);
             PostProcessRenderer.Instance.SetEffect(PostProcessRenderer.EffectType.None, 0f);
             PostProcessRenderer.Instance.SetFade(PostProcessRenderer.FadeType.None, 0f);
+            PostProcessRenderer.Instance.SetTintColor(Color4.White);
             SceneManager.Instance.SetActiveScene(sceneName);
         }
 

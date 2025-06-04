@@ -46,7 +46,8 @@ namespace GameLib_CS.Shooting.Scenes.CommonObjects
                 float color = Math.Max(0.3f, Math.Abs(1 - GetTransform().LocalPosition.Z / _depth));
                 
                 GetTransform().LocalScale = new Vector2(color);
-                _sprite.SetColor(new Color4(color, color, color, 1f));
+                //_sprite.SetColor(new Color4(color, color, color, 1f));
+                _sprite.SetColor(new Color4(1.2f, 1.2f, 1.2f, 1f));
                 GetTransform().LocalRotation += new Vector3(0f, 0f, veloRotate * SDLTimer.DeltaTime);
                 GetTransform().LocalPosition += new Vector3(veloMove.X * SDLTimer.DeltaTime * Speed * color, veloMove.Y * SDLTimer.DeltaTime * Speed * color, 0f);
                 yield return null;

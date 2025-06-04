@@ -25,12 +25,19 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene
             SEManager.Instance.SetVolume("Shoot", 25);
             SEManager.Instance.LoadSE("Boss1", "Sounds/Kuso.wav");
             SEManager.Instance.SetVolume("Boss1", 30);
+            SEManager.Instance.LoadSE("Game1", "Sounds/Game1.wav");
+            SEManager.Instance.SetVolume("Game1", 30);
             InitFactory();
             _mainCamera = AddGameObject<Camera>("mainCamera");
             AddGameObject<IntroductionGameSceneFlow>("flow");
             _introductionField = AddGameObject<IntroductionField>("introductionField");
             AddGameObject<GameStatePanel>("gameStatePanel");
 
+        }
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            //SEManager.Instance.PlaySE("Game1");
         }
     }
 }

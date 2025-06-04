@@ -56,20 +56,20 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
 
             _randomShoot.SetBullet<Normal1Bullet>();
             _randomShoot.SetColor(Color4.Teal);
-            _randomShoot.SetBulletCount(60);
+            _randomShoot.SetBulletCount(80);
             _randomShoot.SetBulletSize(30f);
             
             _randomShoot.SetBulletSpeed(400f);
             _randomShoot.SetTime(2, 1f);
             _burstShoot.SetBullet<Energy1Bullet>();
-            _burstShoot.SetNumBullet(20);
+            _burstShoot.SetNumBullet(30);
             _burstShoot.SetRangeDirection(150, 210);
             _burstShoot.SetTime(3, 0.25f);
             _spiralShoot.SetBullet<Energy1Bullet>();
             _spiralShoot.SetFireDelay(0.01f);
             _spiralShoot.SetCreateDelay(0.01f);
             _spiralShoot.SetColor(Color4.Coral);
-            _spiralShoot.SetBulletCount(100);
+            _spiralShoot.SetBulletCount(120);
             _spiralShoot.SetAngleIncrement(11f);
             _spiralShoot.SetRadiusIncrement(12f);
             _spiralShoot.SetRadiusDecayFactor(0.98f);
@@ -80,8 +80,8 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             _circleShoot.SetBullet<Energy1Bullet>();
             _circleShoot.SetBulletCount(20);
 
-            _health.HP = 17000f;
-            _health.MaxHP = 17000f;
+            _health.HP = 21000f;
+            _health.MaxHP = 21000f;
             _sprite.SetTexture("images/Robot1.png");
 
             _sprite.SetSize(new Vector2(500f, 500f));
@@ -118,6 +118,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             // アニメーション終了後、固定のUVを設定
             _animation.Stop(2);
             _animation.SetMatrixUV(2);
+            //SEManager.Instance.FadeOutSE("Game1", 2000);
         }
 
         public void SetPhase(int phase)
@@ -212,6 +213,7 @@ namespace GameLib_CS.Shooting.Scenes.NewGameScene.GameObjects.Enemies
             _spiralShoot.SetColor(Color4.OrangeRed);
             _burstShoot.SetColor(Color4.Orchid);
             _circleEffect.SetColors(Color4.Purple, Color4.DarkBlue);
+            _circleEffect.SetAlpha(0.5f, 0.3f);
             _circleEffect.SetScale(15, 18);
 
             CircleEffect c = AddChild<CircleEffect>("circleEffect2");
